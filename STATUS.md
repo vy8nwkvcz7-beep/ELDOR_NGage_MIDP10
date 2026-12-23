@@ -22,8 +22,8 @@ Port the small UI handler `aI.class` away from MIDP 2.0 `ItemCommandListener`. `
 - [~] ItemCommandListener
 - [~] Item.setDefaultCommand()
 - [~] Item.setItemCommandListener()
-- [ ] Image.createRGBImage()
-- [ ] Image.getRGB()
+- [~] Image.createRGBImage()
+- [~] Image.getRGB()
 - [~] Graphics.drawRegion()
 - [~] Canvas.setFullScreenMode()
 - [~] MIDlet.platformRequest()
@@ -46,3 +46,5 @@ After each meaningful change, update this file.
 - Patch 005: verified one `MIDlet.platformRequest(hx)` call in `aJ.an()`; remove it and keep the surrounding transition/exit logic.
 
 - Patch 006: `Graphics.drawRegion()` exists only in `m`, `bk`, `ax`. Added `CompatGraphics.drawRegion()` MIDP 1.0 shim; transform=0 is supported exactly, non-zero transforms deferred until first runtime test.
+
+- Patch 007: `Image.getRGB()` + `Image.createRGBImage()` are confined to `Q`, `bk`, `aJ`. Added `CompatImage` based on Nokia `DirectGraphics`/`DirectUtils`; exact call replacements mapped.
