@@ -36,3 +36,5 @@ After each meaningful change, update this file.
 
 ## Progress
 - Patch 001 designed: replace clickable ImageItems with a MIDP 1.0 List + CommandListener. See `patches/001_item_commands_midp10.md`.
+
+- Patch 002 mapped exactly to `aJ.a(int,String,String,String,String,String,Vector,int)`: replace clickable ImageItems with `List.IMPLICIT`; avoid `List.setSelectCommand()` for MIDP 1.0.
