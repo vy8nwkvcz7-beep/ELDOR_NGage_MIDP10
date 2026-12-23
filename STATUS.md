@@ -19,9 +19,9 @@ Port the small UI handler `aI.class` away from MIDP 2.0 `ItemCommandListener`. `
 
 ## Known MIDP 2.0 blockers
 - [ ] SocketConnection
-- [ ] ItemCommandListener
-- [ ] Item.setDefaultCommand()
-- [ ] Item.setItemCommandListener()
+- [~] ItemCommandListener
+- [~] Item.setDefaultCommand()
+- [~] Item.setItemCommandListener()
 - [ ] Image.createRGBImage()
 - [ ] Image.getRGB()
 - [ ] Graphics.drawRegion()
@@ -32,3 +32,7 @@ Port the small UI handler `aI.class` away from MIDP 2.0 `ItemCommandListener`. `
 ## Workflow
 Work on one blocker or one file at a time.
 After each meaningful change, update this file.
+
+
+## Progress
+- Patch 001 designed: replace clickable ImageItems with a MIDP 1.0 List + CommandListener. See `patches/001_item_commands_midp10.md`.
