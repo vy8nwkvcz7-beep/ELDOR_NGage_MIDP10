@@ -24,7 +24,7 @@ Port the small UI handler `aI.class` away from MIDP 2.0 `ItemCommandListener`. `
 - [~] Item.setItemCommandListener()
 - [ ] Image.createRGBImage()
 - [ ] Image.getRGB()
-- [ ] Graphics.drawRegion()
+- [~] Graphics.drawRegion()
 - [~] Canvas.setFullScreenMode()
 - [~] MIDlet.platformRequest()
 - [ ] List.setSelectCommand()
@@ -44,3 +44,5 @@ After each meaningful change, update this file.
 - Patch 004: verified four `Canvas.setFullScreenMode(true)` calls in `aJ.class`; remove them for MIDP 1.0. Target screen remains 176x208.
 
 - Patch 005: verified one `MIDlet.platformRequest(hx)` call in `aJ.an()`; remove it and keep the surrounding transition/exit logic.
+
+- Patch 006: `Graphics.drawRegion()` exists only in `m`, `bk`, `ax`. Added `CompatGraphics.drawRegion()` MIDP 1.0 shim; transform=0 is supported exactly, non-zero transforms deferred until first runtime test.
