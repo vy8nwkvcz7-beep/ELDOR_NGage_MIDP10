@@ -25,7 +25,7 @@ Port the small UI handler `aI.class` away from MIDP 2.0 `ItemCommandListener`. `
 - [ ] Image.createRGBImage()
 - [ ] Image.getRGB()
 - [ ] Graphics.drawRegion()
-- [ ] Canvas.setFullScreenMode()
+- [~] Canvas.setFullScreenMode()
 - [ ] MIDlet.platformRequest()
 - [ ] List.setSelectCommand()
 
@@ -40,3 +40,5 @@ After each meaningful change, update this file.
 - Patch 002 mapped exactly to `aJ.a(int,String,String,String,String,String,Vector,int)`: replace clickable ImageItems with `List.IMPLICIT`; avoid `List.setSelectCommand()` for MIDP 1.0.
 
 - Patch 003: exact bytecode-backed reconstruction added as `src/aJ_picker_midp10.java`; `bd` can be changed from `Form` to `List` in the identified path.
+
+- Patch 004: verified four `Canvas.setFullScreenMode(true)` calls in `aJ.class`; remove them for MIDP 1.0. Target screen remains 176x208.
