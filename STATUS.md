@@ -18,7 +18,7 @@ Get the client to start and reach the main UI on N-Gage before restoring network
 Port the small UI handler `aI.class` away from MIDP 2.0 `ItemCommandListener`. `aI` implements both `CommandListener` and `ItemCommandListener`; the MIDP 2.0 item callback appends an `ImageItem` alt-text value into TextField `aJ.t`, then returns to Form `aJ.s`. The corresponding item commands are created in `aJ.class` with `Item.setDefaultCommand()` and `Item.setItemCommandListener()`. This is the first isolated blocker to replace.
 
 ## Known MIDP 2.0 blockers
-- [ ] SocketConnection
+- [~] SocketConnection
 - [~] ItemCommandListener
 - [~] Item.setDefaultCommand()
 - [~] Item.setItemCommandListener()
@@ -51,3 +51,6 @@ After each meaningful change, update this file.
 
 - Patch 008: single `List.setSelectCommand(bf)` call mapped to MIDP 1.0 `be.addCommand(bf)`; existing commandAction already handles the exact command object.
 - Residual scan saved to `docs/midp20_residual_scan.md`. Main known profile-level blocker now: `SocketConnection` in `E.class`; MMAPI is a separate platform compatibility check.
+
+- Patch 009: original `E.class` fully mapped. Added `E_midp10_boot.java`, preserving public API but removing all `SocketConnection` linkage for the first boot build. Connection returns failure code 1; networking intentionally disabled.
+- N-Gage platform notes added: MMAPI/JSR-135 is supported by the target platform, so audio is no longer considered a pre-build blocker.
