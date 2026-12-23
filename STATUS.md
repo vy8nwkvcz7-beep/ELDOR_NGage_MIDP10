@@ -14,6 +14,9 @@
 ## Current goal
 Get the client to start and reach the main UI on N-Gage before restoring networking.
 
+## Next task
+Port the small UI handler `aI.class` away from MIDP 2.0 `ItemCommandListener`. `aI` implements both `CommandListener` and `ItemCommandListener`; the MIDP 2.0 item callback appends an `ImageItem` alt-text value into TextField `aJ.t`, then returns to Form `aJ.s`. The corresponding item commands are created in `aJ.class` with `Item.setDefaultCommand()` and `Item.setItemCommandListener()`. This is the first isolated blocker to replace.
+
 ## Known MIDP 2.0 blockers
 - [ ] SocketConnection
 - [ ] ItemCommandListener
