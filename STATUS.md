@@ -27,7 +27,7 @@ Port the small UI handler `aI.class` away from MIDP 2.0 `ItemCommandListener`. `
 - [~] Graphics.drawRegion()
 - [~] Canvas.setFullScreenMode()
 - [~] MIDlet.platformRequest()
-- [ ] List.setSelectCommand()
+- [~] List.setSelectCommand()
 
 ## Workflow
 Work on one blocker or one file at a time.
@@ -48,3 +48,6 @@ After each meaningful change, update this file.
 - Patch 006: `Graphics.drawRegion()` exists only in `m`, `bk`, `ax`. Added `CompatGraphics.drawRegion()` MIDP 1.0 shim; transform=0 is supported exactly, non-zero transforms deferred until first runtime test.
 
 - Patch 007: `Image.getRGB()` + `Image.createRGBImage()` are confined to `Q`, `bk`, `aJ`. Added `CompatImage` based on Nokia `DirectGraphics`/`DirectUtils`; exact call replacements mapped.
+
+- Patch 008: single `List.setSelectCommand(bf)` call mapped to MIDP 1.0 `be.addCommand(bf)`; existing commandAction already handles the exact command object.
+- Residual scan saved to `docs/midp20_residual_scan.md`. Main known profile-level blocker now: `SocketConnection` in `E.class`; MMAPI is a separate platform compatibility check.
